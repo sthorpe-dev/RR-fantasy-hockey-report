@@ -25,7 +25,7 @@ if hasattr(matplotlib, "colormaps") and not hasattr(
 # ==========================================
 # 1. LEAGUE CONFIGURATION & CREDENTIALS
 # ==========================================
-LEAGUE_ID = "2070769" #Paste from ESPN League URL
+LEAGUE_ID = "565427396" #Paste from ESPN League URL
 SEASON_YEAR = 2027
 
 MIN_GOALIE_STARTS = 3
@@ -47,32 +47,32 @@ LOWER_IS_BETTER_IDS = []
 TARGET_CATEGORIES = [
     "Goals",
     "Assists",
-    "Points",
+    "Faceoff Wins",
+    "Average Time on Ice",
     "Shots",
     "Hits",
     "Blocks",
-    "Defencemen Points",
     "Special Teams Points",
     "Goalie Wins",
     "Goalie Saves",
     "Goalie Save %",
 ]
 
+# Verified Stat ID Mapping
 EXACT_STAT_MAP = {
     "13": "Goals",
     "14": "Assists",
-    "16": "Points",
+    "23": "Faceoff Wins",
+    "27": "Average Time on Ice",
     "29": "Shots",
     "31": "Hits",
     "32": "Blocks",
-    "33": "Defencemen Points",
     "37": "Special Teams Points",
     "1": "Goalie Wins",
     "6": "Goalie Saves",
     "11": "Goalie Save %",
 }
 
-# Lineup slot IDs for Bench / IR (excluded from active skater GP)
 BENCH_IR_SLOTS = {7, 8, 9, 12, 13, 16, 17}
 
 # ==========================================
