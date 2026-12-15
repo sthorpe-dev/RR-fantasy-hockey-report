@@ -10,7 +10,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -40,8 +40,23 @@ jobs:
           SWID: ${{ secrets.SWID }}
         run: python generate_report.py
 
+      - name: Save weekly archive snapshots to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d "archive" ]; then
+            mkdir -p /tmp/archive_stage
+            cp -a archive/. /tmp/archive_stage/
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            mkdir -p archive
+            cp -a /tmp/archive_stage/. archive/
+            git add archive/
+            git diff --staged --quiet || (git commit -m "Archive weekly report snapshot [skip ci]" && git push origin HEAD:main)
+          fi
+
       - name: Package HTML for GitHub Pages
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ./public
 
